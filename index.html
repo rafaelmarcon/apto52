@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Registro Fotográfico e Cronológico — Histórico de Infiltração e Reparos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-tech {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* Linha vertical da cronologia */
+    .timeline-rail {
+      position: relative;
+    }
+    .timeline-rail::before {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: 1.15rem;
+      width: 1px;
+      background-color: #CBD5E1;
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-rail::before {
+        left: 13.5rem;
+      }
+    }
+
+    /* Padrão técnico sutil para placeholders antes de vincular as fotos */
+    .blueprint-grid {
+      background-color: #F4F2EC;
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Estilos otimizados para impressão / geração de PDF */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .timeline-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+      .photo-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra Superior de Navegação e Ações -->
+  <header class="bg-white border-b border-[#E2E8F0] sticky top-0 z-30 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+        <span class="font-mono-tech text-xs uppercase tracking-wider text-[#475569] font-medium">
+          Registro Fotográfico • Dez/2025 – Nov/2026
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#1E293B] text-white hover:bg-[#334155] transition-colors shadow-sm">
+          <svg class="w-4 h-4 text-white/90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Imprimir / Salvar PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cabeçalho Principal -->
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
+    <div class="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E2E8F0]">
+        <div class="max-w-3xl">
+          <p class="font-mono-tech text-xs uppercase tracking-widest text-[#475569] mb-2">
+            Registro Fotográfico e Cronológico
+          </p>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#1E293B] leading-tight">
+            Histórico de Infiltração e Reparos — Banheiro &amp; Laje Superior
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+            Acompanhamento cronológico da evolução dos danos causados por infiltração proveniente da área externa superior (terraço/laje), abrangendo os primeiros sinais no fim de 2025, o agravamento no verão, a vedação superficial em junho, a reforma interna realizada em setembro de 2026 e a reincidência severa no teto e no mobiliário.
+          </p>
+        </div>
+
+        <div class="flex-shrink-0 bg-[#FAF9F6] border border-[#E2E8F0] rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono-tech uppercase tracking-wider text-[#475569]">Período Documentado</div>
+          <div class="text-base sm:text-lg font-semibold text-[#1E293B] mt-0.5">Dez 2025 — Nov 2026</div>
+          <div class="text-xs text-[#475569] mt-0.5">21 registros selecionados • 6 etapas</div>
+        </div>
+      </div>
+
+      <!-- Faixa de Marcos Principais -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-6">
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#FAF9F6] p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-xs font-semibold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md">DEZ 2025</span>
+            <span class="text-xs text-[#475569]">Etapa 01</span>
+          </div>
+          <p class="mt-2 text-sm font-semibold text-[#1E293B]">Primeiros Sinais</p>
+          <p class="mt-0.5 text-xs text-[#475569]">Manchas amareladas no teto e reboco solto na base da mureta externa.</p>
+        </div>
+
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#FAF9F6] p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-xs font-semibold text-orange-900 bg-orange-100 px-2 py-0.5 rounded-md">FEV–MAR 2026</span>
+            <span class="text-xs text-[#475569]">Etapa 02</span>
+          </div>
+          <p class="mt-2 text-sm font-semibold text-[#1E293B]">Agravamento no Verão</p>
+          <p class="mt-0.5 text-xs text-[#475569]">Escurecimento das manchas, estufamento da massa e desgaste da sanca.</p>
+        </div>
+
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#FAF9F6] p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-xs font-semibold text-slate-800 bg-slate-200/80 px-2 py-0.5 rounded-md">JUN 2026</span>
+            <span class="text-xs text-[#475569]">Etapa 03</span>
+          </div>
+          <p class="mt-2 text-sm font-semibold text-[#1E293B]">Vedação Superficial Externa</p>
+          <p class="mt-0.5 text-xs text-[#475569]">Rejuntamento pontual no piso da laje, mantendo retenção de água.</p>
+        </div>
+
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#FAF9F6] p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-xs font-semibold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-md">SET 2026</span>
+            <span class="text-xs text-[#475569]">Etapa 04</span>
+          </div>
+          <p class="mt-2 text-sm font-semibold text-[#1E293B]">Reforma Interna do Teto</p>
+          <p class="mt-0.5 text-xs text-[#475569]">Raspagem, emassamento e pintura interna sem atuação na origem externa.</p>
+        </div>
+
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#FAF9F6] p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-xs font-semibold text-red-900 bg-red-100 px-2 py-0.5 rounded-md">OUT–NOV 2026</span>
+            <span class="text-xs text-[#475569]">Etapa 05</span>
+          </div>
+          <p class="mt-2 text-sm font-semibold text-[#1E293B]">Reincidência no Teto e Laje</p>
+          <p class="mt-0.5 text-xs text-[#475569]">Retorno acelerado de bolhas, mofo no teto e fissuras no rodapé externo.</p>
+        </div>
+
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#FAF9F6] p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-tech text-xs font-semibold text-rose-950 bg-rose-100 px-2 py-0.5 rounded-md">NOV 2026</span>
+            <span class="text-xs text-[#475569]">Etapa 06</span>
+          </div>
+          <p class="mt-2 text-sm font-semibold text-[#1E293B]">Danos no Mobiliário e Bancada</p>
+          <p class="mt-0.5 text-xs text-[#475569]">Escorrimento na pia e empenamento do armário, impedindo o fechamento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de Filtros por Período -->
+  <nav class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-6 no-print" aria-label="Filtrar linha do tempo">
+    <div class="flex flex-wrap items-center gap-2" id="filterBar">
+      <button data-filter="all"
+        class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#1E293B] text-white border border-[#1E293B] transition-all">
+        Todos os períodos (21)
+      </button>
+      <button data-filter="dez-2025"
+        class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-[#475569] border border-[#E2E8F0] hover:border-[#1E293B] hover:text-[#1E293B] transition-all">
+        Dez 2025 (4)
+      </button>
+      <button data-filter="fev-mar-2026"
+        class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-[#475569] border border-[#E2E8F0] hover:border-[#1E293B] hover:text-[#1E293B] transition-all">
+        Fev–Mar 2026 (2)
+      </button>
+      <button data-filter="jun-2026"
+        class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-[#475569] border border-[#E2E8F0] hover:border-[#1E293B] hover:text-[#1E293B] transition-all">
+        Jun 2026 (2)
+      </button>
+      <button data-filter="set-2026"
+        class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-[#475569] border border-[#E2E8F0] hover:border-[#1E293B] hover:text-[#1E293B] transition-all">
+        Set 2026 (4)
+      </button>
+      <button data-filter="out-nov-2026"
+        class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-[#475569] border border-[#E2E8F0] hover:border-[#1E293B] hover:text-[#1E293B] transition-all">
+        Out–Nov 2026 (6)
+      </button>
+      <button data-filter="danos-mobiliario"
+        class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-[#475569] border border-[#E2E8F0] hover:border-[#1E293B] hover:text-[#1E293B] transition-all">
+        Danos no Mobiliário (3)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal: Linha do Tempo Cronológica -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-16 flex-grow">
+    <div id="timelineContainer" class="timeline-rail space-y-10">
+      <!-- Renderizado dinamicamente via JavaScript -->
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-[#E2E8F0] py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#475569]">
+      <span>Registro Fotográfico e Cronológico • Banheiro &amp; Terraço Superior</span>
+      <span class="font-mono-tech">Sequência organizada por etapa (Dez/2025 – Nov/2026)</span>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox para Ampliação das Fotos -->
+  <div id="lightboxModal"
+    class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 no-print"
+    role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-[#E2E8F0] flex flex-col max-h-[92vh]">
+      <div class="px-5 py-3.5 border-b border-[#E2E8F0] flex items-center justify-between gap-4 bg-[#FAF9F6]">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalPhaseBadge" class="font-mono-tech text-xs font-semibold px-2.5 py-0.5 rounded-md"></span>
+          <span id="modalCounter" class="font-mono-tech text-xs font-medium text-[#1E293B] bg-white px-2 py-0.5 rounded border border-[#E2E8F0]"></span>
+          <span id="modalFilename" class="font-mono-tech text-xs text-[#475569] truncate"></span>
+        </div>
+        <button id="closeLightboxBtn"
+          class="p-1.5 rounded-lg text-[#475569] hover:text-[#1E293B] hover:bg-slate-200/60 transition-colors"
+          aria-label="Fechar visualização">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="bg-[#0F172A] flex items-center justify-center overflow-auto flex-grow min-h-[280px] sm:min-h-[420px] p-3">
+        <img id="modalImage" src="" alt="" class="max-h-[65vh] w-auto object-contain rounded-lg hidden" />
+        <div id="modalFallback" class="hidden text-center p-8 max-w-md text-white/90">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 mb-3">
+            <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <p id="modalFallbackFile" class="font-mono-tech text-xs text-amber-300 mb-2"></p>
+          <p class="text-sm text-white/80">Arquivo de imagem não encontrado em <code class="text-amber-200">./fotos/</code>. Verifique se o arquivo foi enviado com este nome exato para a pasta no repositório.</p>
+        </div>
+      </div>
+
+      <div class="p-5 bg-white border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h4 id="modalTitle" class="text-base font-semibold text-[#1E293B]"></h4>
+          <p id="modalCaption" class="text-sm text-[#475569] mt-1"></p>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
+          <button id="prevPhotoBtn"
+            class="px-3 py-2 rounded-xl border border-[#E2E8F0] text-xs font-medium text-[#1E293B] hover:bg-[#FAF9F6] transition-colors">
+            ← Anterior
+          </button>
+          <button id="nextPhotoBtn"
+            class="px-3 py-2 rounded-xl border border-[#E2E8F0] text-xs font-medium text-[#1E293B] hover:bg-[#FAF9F6] transition-colors">
+            Próxima →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Estrutura cronológica completa organizada em 6 blocos distintos
+    const TIMELINE_DATA = [
+      {
+        id: 'dez-2025',
+        dateLabel: 'Dezembro de 2025',
+        subDate: 'Início das ocorrências',
+        statusText: 'Primeiros Sinais',
+        badgeClasses: 'bg-amber-100 text-amber-900 border-amber-200',
+        dotClasses: 'bg-amber-500 ring-4 ring-amber-100',
+        title: 'Primeiros sinais e origem na laje superior',
+        summary:
+          'Início das infiltrações no teto do banheiro, com manchas amareladas, fissuras na pintura e diagnóstico inicial na área externa superior (terraço/laje), onde o piso retinha umidade e o reboco da mureta já apresentava descolamento na base.',
+        photos: [
+          {
+            filename: 'IMG_0260.jpeg',
+            location: 'Teto do banheiro',
+            title: 'Primeiras manchas junto à luminária',
+            caption: 'Vista do teto próximo à luminária com as primeiras manchas amareladas e ramificações de umidade.'
+          },
+          {
+            filename: 'IMG_0261.jpeg',
+            location: 'Detalhe do teto',
+            title: 'Fissura na pintura e contorno úmido',
+            caption: 'Detalhe aproximado da fissura na pintura e contorno da mancha de infiltração no gesso.'
+          },
+          {
+            filename: 'IMG_0283.jpeg',
+            location: 'Teto / Sanca',
+            title: 'Avanço em direção à sanca',
+            caption: 'Evolução da mancha de umidade avançando em direção à sanca do banheiro.'
+          },
+          {
+            filename: 'IMG_0263.jpeg',
+            location: 'Terraço superior (laje)',
+            title: 'Umidade no piso e reboco da mureta',
+            caption: 'Inspeção inicial no terraço superior mostrando umidade no piso e descascamento do reboco na base da mureta.'
+          }
+        ]
+      },
+      {
+        id: 'fev-mar-2026',
+        dateLabel: 'Fevereiro a Março de 2026',
+        subDate: 'Fim do verão',
+        statusText: 'Agravamento',
+        badgeClasses: 'bg-orange-100 text-orange-900 border-orange-200',
+        dotClasses: 'bg-orange-500 ring-4 ring-orange-100',
+        title: 'Agravamento ao fim do verão',
+        summary:
+          'Com o volume de chuvas do verão, a infiltração se intensificou. As manchas escureceram, a massa corrida começou a estufar e a sanca próxima ao box apresentou sinais claros de deterioração.',
+        photos: [
+          {
+            filename: 'IMG_0444.jpeg',
+            location: 'Teto e sanca',
+            title: 'Manchas escurecidas e escorrimento',
+            caption: 'Manchas escurecidas e marcas de escorrimento mais profundas no teto, contornando a luminária.'
+          },
+          {
+            filename: 'IMG_0646.jpeg',
+            location: 'Canto do box / chuveiro',
+            title: 'Deterioração junto à sanca',
+            caption: 'Deterioração na junção do teto com a sanca e umidade acumulada acima do box e do chuveiro.'
+          }
+        ]
+      },
+      {
+        id: 'jun-2026',
+        dateLabel: 'Junho de 2026',
+        subDate: 'Ação paliativa no terraço',
+        statusText: 'Vedação Superficial',
+        badgeClasses: 'bg-slate-200/80 text-slate-800 border-slate-300',
+        dotClasses: 'bg-slate-600 ring-4 ring-slate-200',
+        title: 'Vedação superficial externa',
+        summary:
+          'Intervenção paliativa realizada no piso do terraço superior por meio de aplicação superficial de rejunte/vedação nas juntas cerâmicas, sem tratamento estrutural da impermeabilização, mantendo áreas de umidade retida.',
+        photos: [
+          {
+            filename: 'IMG_1097.jpeg',
+            location: 'Terraço superior (laje)',
+            title: 'Rejuntamento superficial nas juntas',
+            caption: 'Vista geral do terraço após rejuntamento superficial branco nas juntas do piso, ainda com mancha escura de umidade no centro.'
+          },
+          {
+            filename: 'IMG_1098.jpg',
+            location: 'Terraço superior (laje)',
+            title: 'Empoçamento e retenção de água',
+            caption: 'Segundo ângulo da laje após a vedação superficial, evidenciando o empoçamento e a retenção de água sobre o revestimento.'
+          }
+        ]
+      },
+      {
+        id: 'set-2026',
+        dateLabel: 'Setembro de 2026',
+        subDate: 'Intervenção interna',
+        statusText: 'Reforma Interna',
+        badgeClasses: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+        dotClasses: 'bg-emerald-600 ring-4 ring-emerald-100',
+        title: 'Reforma interna do teto',
+        summary:
+          'Execução de reparo interno no banheiro, com raspagem do revestimento comprometido do teto, aplicação de nova camada de massa, recomposição da sanca e repintura, sem atuação definitiva na origem externa da infiltração.',
+        photos: [
+          {
+            filename: 'IMG_1344.jpeg',
+            location: 'Teto do banheiro',
+            title: 'Raspagem profunda do revestimento',
+            caption: 'Raspagem profunda da pintura e da massa danificada no teto do banheiro antes do nivelamento.'
+          },
+          {
+            filename: 'IMG_1356.jpeg',
+            location: 'Teto do banheiro',
+            title: 'Aplicação de massa e nivelamento',
+            caption: 'Aplicação de massa corrida e regularização da superfície do teto durante a obra interna.'
+          },
+          {
+            filename: 'IMG_1402.jpeg',
+            location: 'Sanca / Parede do box',
+            title: 'Recomposição da sanca de gesso',
+            caption: 'Reparo e recomposição da sanca de gesso na parede do box.'
+          },
+          {
+            filename: 'IMG_1418.jpeg',
+            location: 'Sanca / Janela',
+            title: 'Acabamento junto à esquadria',
+            caption: 'Acabamento da sanca e encontro com a esquadria da janela após os reparos internos.'
+          }
+        ]
+      },
+      {
+        id: 'out-nov-2026',
+        dateLabel: 'Outubro a Novembro de 2026',
+        subDate: 'Reincidência pós-obra',
+        statusText: 'Reincidência Severa',
+        badgeClasses: 'bg-red-100 text-red-900 border-red-200',
+        dotClasses: 'bg-red-600 ring-4 ring-red-100',
+        title: 'Reincidência acelerada no teto e área externa',
+        summary:
+          'Poucas semanas após a reforma interna, a infiltração retornou de forma severa. O teto recém-pintado voltou a apresentar bolhas extensas, estufamento generalizado da massa e pontos de mofo, acompanhados de sinais de umidade na fachada e fissuras no rodapé do terraço.',
+        photos: [
+          {
+            filename: 'IMG_1631.jpeg',
+            location: 'Teto recém-reformado',
+            title: 'Retorno de manchas e mofo pós-obra',
+            caption: 'Retorno das manchas de umidade, mofo e descolamento na sanca logo após o reparo de setembro.'
+          },
+          {
+            filename: 'BA7B3D9F-B312-41D7-ABF3-51AED6253EC1.jpeg',
+            location: 'Teto / Acima do chuveiro',
+            title: 'Infiltração ativa junto à janela',
+            caption: 'Infiltração ativa reaparecendo acima da janela e próximo à instalação do chuveiro.'
+          },
+          {
+            filename: 'IMG_1963.jpeg',
+            location: 'Fachada externa',
+            title: 'Mancha extensa abaixo da laje',
+            caption: 'Vista externa da parede/fachada abaixo da laje apresentando mancha extensa de umidade e escorrimento.'
+          },
+          {
+            filename: 'IMG_1966.jpeg',
+            location: 'Terraço superior (rodapé)',
+            title: 'Fissuras no encontro piso-rodapé',
+            caption: 'Detalhe do encontro entre o piso e o rodapé no terraço superior com fissuras e falha de vedação junto ao tubo de queda.'
+          },
+          {
+            filename: 'IMG_1977.jpg',
+            location: 'Teto / Sanca (Nov/2026)',
+            title: 'Bolhas pronunciadas e degradação atual',
+            caption: 'Estado atual do teto (novembro/2026) com bolhas pronunciadas, mofo e degradação da sanca sobre o chuveiro.'
+          },
+          {
+            filename: 'IMG_1979.jpg',
+            location: 'Teto junto à janela (Nov/2026)',
+            title: 'Estufamento severo e proliferação de mofo',
+            caption: 'Detalhe aproximado do estufamento severo da pintura e proliferação de mofo no teto junto à janela do box.'
+          }
+        ]
+      },
+      {
+        id: 'danos-mobiliario',
+        dateLabel: 'Novembro de 2026',
+        subDate: 'Consequências secundárias',
+        statusText: 'Danos no Mobiliário',
+        badgeClasses: 'bg-rose-100 text-rose-950 border-rose-200',
+        dotClasses: 'bg-rose-700 ring-4 ring-rose-100',
+        title: 'Danos no mobiliário e bancada',
+        summary:
+          'Consequências secundárias da infiltração que desceu pela parede revestida: acúmulo de resíduos e umidade na parte superior do armário, escorrimento de água suja sobre a bancada e cuba, e empenamento irreversível da madeira, impedindo o fechamento das portas.',
+        photos: [
+          {
+            filename: 'IMG_1924.jpeg',
+            location: 'Topo do armário',
+            title: 'Umidade e resíduos na parte superior',
+            caption: 'Parte superior do armário de madeira atingida pela umidade e resíduos desprendidos da parede/teto.'
+          },
+          {
+            filename: '7EFD0F58-3C14-4C01-B9A6-E455DDC3B3D5_6ECBC332-8B37-40D1-AB37-08505CF0CB0D.jpeg',
+            location: 'Bancada e cuba da pia',
+            title: 'Escorrimento de líquido escuro na pia',
+            caption: 'Líquido marrom escorrendo pelos azulejos, atingindo a bancada de granito e acumulando-se na cuba da pia.'
+          },
+          {
+            filename: 'IMG_1976.jpg',
+            location: 'Armário espelhado (Nov/2026)',
+            title: 'Empenamento e portas sem fechamento',
+            caption: 'Estado atual do armário do banheiro (novembro/2026): a madeira absorveu umidade e estufou, fazendo com que as portas espelhadas não se mantenham mais fechadas.'
+          }
+        ]
+      }
+    ];
+
+    const PHOTOS_DIR = './fotos/';
+    let currentFilter = 'all';
+    let flatPhotosList = [];
+    let currentModalIndex = 0;
+
+    // Gera variações possíveis de extensão (.jpeg, .jpg, .JPEG, .JPG) para tolerar diferenças no servidor Linux do GitHub Pages
+    function getFilenameCandidates(filename) {
+      const base = filename.replace(/\.jpe?g$/i, '');
+      const originalExtMatch = filename.match(/(\.jpe?g)$/i);
+      const originalExt = originalExtMatch ? originalExtMatch[1] : '.jpeg';
+
+      const allExts = ['.jpeg', '.jpg', '.JPEG', '.JPG'];
+      const orderedExts = [originalExt, ...allExts.filter(ext => ext !== originalExt)];
+      return orderedExts.map(ext => `${PHOTOS_DIR}${base}${ext}`);
+    }
+
+    // Handler automático de fallback ao carregar <img> (tenta outras extensões antes de exibir o placeholder)
+    window.handleImageFallback = function(imgEl, filename, onExhausted) {
+      const candidates = getFilenameCandidates(filename);
+      const currentAttempt = parseInt(imgEl.dataset.attempt || '0', 10);
+      const nextAttempt = currentAttempt + 1;
+
+      if (nextAttempt < candidates.length) {
+        imgEl.dataset.attempt = String(nextAttempt);
+        imgEl.src = candidates[nextAttempt];
+      } else {
+        imgEl.onerror = null;
+        if (typeof onExhausted === 'function') {
+          onExhausted();
+        } else {
+          imgEl.style.display = 'none';
+          if (imgEl.nextElementSibling) {
+            imgEl.nextElementSibling.classList.remove('hidden');
+          }
+        }
+      }
+    };
+
+    // Atualiza lista plana de fotos visíveis para navegação no Lightbox
+    function rebuildFlatList() {
+      flatPhotosList = [];
+      TIMELINE_DATA.forEach(phase => {
+        if (currentFilter === 'all' || currentFilter === phase.id) {
+          phase.photos.forEach(photo => {
+            flatPhotosList.push({
+              ...photo,
+              dateLabel: phase.dateLabel,
+              statusText: phase.statusText,
+              badgeClasses: phase.badgeClasses
+            });
+          });
+        }
+      });
+    }
+
+    // Renderiza a linha do tempo completa ou filtrada
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      rebuildFlatList();
+
+      const filteredPhases = TIMELINE_DATA.filter(
+        phase => currentFilter === 'all' || currentFilter === phase.id
+      );
+
+      container.innerHTML = filteredPhases
+        .map(phase => {
+          const photosHtml = phase.photos
+            .map(photo => {
+              const globalIdx = flatPhotosList.findIndex(p => p.filename === photo.filename);
+              const initialSrc = getFilenameCandidates(photo.filename)[0];
+
+              return `
+                <article
+                  onclick="openLightbox(${globalIdx})"
+                  class="photo-card group cursor-pointer bg-[#FAF9F6] border border-[#E2E8F0] rounded-xl overflow-hidden flex flex-col hover:border-[#1E293B] hover:shadow-md transition-all">
+                  <div class="relative aspect-[4/3] w-full overflow-hidden blueprint-grid border-b border-[#E2E8F0]">
+                    <img
+                      src="${initialSrc}"
+                      alt="${photo.title}"
+                      loading="lazy"
+                      decoding="async"
+                      data-attempt="0"
+                      class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      onerror="handleImageFallback(this, '${photo.filename}')"
+                    />
+                    <!-- Placeholder técnico exibido caso nenhuma variação do arquivo exista em ./fotos/ -->
+                    <div class="hidden absolute inset-0 p-4 flex flex-col justify-between">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-white/95 border border-[#E2E8F0] text-[#475569] truncate max-w-[70%]">
+                          ${PHOTOS_DIR}${photo.filename}
+                        </span>
+                        <span class="text-[10px] font-medium text-[#475569] bg-white/95 px-2 py-0.5 rounded border border-[#E2E8F0]">
+                          ${photo.location}
+                        </span>
+                      </div>
+                      <div class="my-auto text-center px-2">
+                        <div class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] text-[#475569] mb-2">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                          </svg>
+                        </div>
+                        <p class="text-xs font-medium text-[#1E293B] line-clamp-2">${photo.title}</p>
+                      </div>
+                      <div class="text-[10px] font-mono-tech text-center text-[#475569]">
+                        Esperado em ${PHOTOS_DIR}${photo.filename}
+                      </div>
+                    </div>
+
+                    <div class="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-[#1E293B]/90 text-white text-[11px] px-2.5 py-1 rounded-lg font-medium">
+                      Ampliar
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 flex-grow flex flex-col justify-between bg-white">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-medium text-[#475569]">${photo.location}</span>
+                        <span class="font-mono-tech text-[10px] text-[#475569] truncate max-w-[130px]" title="${photo.filename}">
+                          ${photo.filename}
+                        </span>
+                      </div>
+                      <h4 class="text-sm font-semibold text-[#1E293B] leading-snug">${photo.title}</h4>
+                      <p class="mt-1 text-xs text-[#475569] leading-relaxed">${photo.caption}</p>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          return `
+            <section class="relative flex flex-col lg:flex-row gap-4 lg:gap-8 items-start">
+              <!-- Coluna de Data em Destaque -->
+              <div class="pl-10 lg:pl-0 lg:w-52 flex-shrink-0 lg:text-right lg:pr-6 pt-1">
+                <span class="inline-block font-mono-tech text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${phase.badgeClasses}">
+                  ${phase.statusText}
+                </span>
+                <h2 class="mt-2 text-lg sm:text-xl font-bold text-[#1E293B] leading-tight">
+                  ${phase.dateLabel}
+                </h2>
+                <p class="text-xs text-[#475569] mt-0.5">${phase.subDate}</p>
+              </div>
+
+              <!-- Marcador Circular na Linha do Tempo -->
+              <div class="absolute left-[0.8rem] lg:left-[13.15rem] top-2.5 w-3 h-3 rounded-full ${phase.dotClasses} z-10"></div>
+
+              <!-- Cartão Narrativo + Galeria do Período -->
+              <div class="timeline-card ml-10 lg:ml-4 flex-grow bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-7 shadow-sm w-[calc(100%-2.5rem)] lg:w-auto">
+                <div class="pb-5 border-b border-[#E2E8F0]">
+                  <h3 class="text-lg sm:text-xl font-bold text-[#1E293B]">
+                    ${phase.title}
+                  </h3>
+                  <p class="mt-2 text-sm text-[#475569] leading-relaxed">
+                    ${phase.summary}
+                  </p>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                  ${photosHtml}
+                </div>
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+    }
+
+    // Controle dos botões de filtro
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-[#1E293B]', 'text-white', 'border-[#1E293B]');
+          b.classList.add('bg-white', 'text-[#475569]', 'border-[#E2E8F0]');
+        });
+        btn.classList.remove('bg-white', 'text-[#475569]', 'border-[#E2E8F0]');
+        btn.classList.add('bg-[#1E293B]', 'text-white', 'border-[#1E293B]');
+
+        currentFilter = btn.getAttribute('data-filter');
+        renderTimeline();
+      });
+    });
+
+    // Funções do Lightbox
+    const modal = document.getElementById('lightboxModal');
+    const modalImg = document.getElementById('modalImage');
+    const modalFallback = document.getElementById('modalFallback');
+
+    function updateModalContent() {
+      const item = flatPhotosList[currentModalIndex];
+      if (!item) return;
+
+      document.getElementById('modalPhaseBadge').textContent = item.dateLabel;
+      document.getElementById('modalPhaseBadge').className = `font-mono-tech text-xs font-semibold px-2.5 py-0.5 rounded-md border ${item.badgeClasses}`;
+      document.getElementById('modalCounter').textContent = `${currentModalIndex + 1} / ${flatPhotosList.length}`;
+      document.getElementById('modalFilename').textContent = item.filename;
+      document.getElementById('modalTitle').textContent = `${item.location} — ${item.title}`;
+      document.getElementById('modalCaption').textContent = item.caption;
+      document.getElementById('modalFallbackFile').textContent = `${PHOTOS_DIR}${item.filename}`;
+
+      modalImg.classList.remove('hidden');
+      modalFallback.classList.add('hidden');
+      modalImg.dataset.attempt = '0';
+      modalImg.src = getFilenameCandidates(item.filename)[0];
+      modalImg.alt = item.title;
+
+      modalImg.onerror = () => {
+        handleImageFallback(modalImg, item.filename, () => {
+          modalImg.classList.add('hidden');
+          modalFallback.classList.remove('hidden');
+        });
+      };
+    }
+
+    window.openLightbox = function(index) {
+      if (index < 0 || index >= flatPhotosList.length) return;
+      currentModalIndex = index;
+      updateModalContent();
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeLightbox() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeLightbox();
+    });
+
+    document.getElementById('prevPhotoBtn').addEventListener('click', () => {
+      currentModalIndex = (currentModalIndex - 1 + flatPhotosList.length) % flatPhotosList.length;
+      updateModalContent();
+    });
+
+    document.getElementById('nextPhotoBtn').addEventListener('click', () => {
+      currentModalIndex = (currentModalIndex + 1) % flatPhotosList.length;
+      updateModalContent();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.getElementById('prevPhotoBtn').click();
+      if (e.key === 'ArrowRight') document.getElementById('nextPhotoBtn').click();
+    });
+
+    // Inicializa a página
+    renderTimeline();
+  </script>
+</body>
+</html>
